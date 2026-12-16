@@ -74,14 +74,14 @@ import org.powermock.modules.junit4.PowerMockRunner;
         .withStartRow("0".getBytes()).withStopRow("9".getBytes()).build();
   }
 
-  private class ScanMatcher extends ArgumentMatcher<Scan> {
+  private class ScanMatcher implements ArgumentMatcher<Scan> {
     private Scan left;
 
     public ScanMatcher(Scan left) {
       this.left = left;
     }
 
-    @Override public boolean matches(Object argument) {
+    @Override public boolean matches(Scan argument) {
       Scan right = (Scan) argument;
       return right.getFilter().equals(left.getFilter()) && right.getStartRow().equals(left.getStartRow()) && right
           .getStopRow().equals(left.getStopRow()) && right.getMaxVersions() == left.getMaxVersions()

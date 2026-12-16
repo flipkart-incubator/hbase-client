@@ -129,40 +129,40 @@ import org.powermock.modules.junit4.PowerMockRunner;
     return Result.create(kvs);
   }
 
-  protected class GetMatcher extends ArgumentMatcher<Get> {
+  protected class GetMatcher implements ArgumentMatcher<Get> {
     private Get left;
 
     public GetMatcher(Get left) {
       this.left = left;
     }
 
-    @Override public boolean matches(Object argument) {
+    @Override public boolean matches(Get argument) {
       Get right = (Get) argument;
       return Arrays.equals(right.getRow(), left.getRow()) && right.getFamilyMap().equals(left.getFamilyMap());
     }
   }
 
-  protected class DeleteMatcher extends ArgumentMatcher<Delete> {
+  protected class DeleteMatcher implements ArgumentMatcher<Delete> {
     private Delete left;
 
     public DeleteMatcher(Delete left) {
       this.left = left;
     }
 
-    @Override public boolean matches(Object argument) {
+    @Override public boolean matches(Delete argument) {
       Delete right = (Delete) argument;
       return Arrays.equals(right.getRow(), left.getRow()) && right.getFamilyCellMap().equals(left.getFamilyCellMap());
     }
   }
 
-  protected class BatchGetMatcher extends ArgumentMatcher<List<Get>> {
+  protected class BatchGetMatcher implements ArgumentMatcher<List<Get>> {
     private List<Get> left;
 
     public BatchGetMatcher(List<Get> left) {
       this.left = left;
     }
 
-    @Override public boolean matches(Object argument) {
+    @Override public boolean matches(List<Get> argument) {
       List<Get> right = (List<Get>) argument;
       if (right == null) {
         return true;
@@ -184,14 +184,14 @@ import org.powermock.modules.junit4.PowerMockRunner;
     }
   }
 
-  protected class BatchDeleteMatcher extends ArgumentMatcher<List<Delete>> {
+  protected class BatchDeleteMatcher implements ArgumentMatcher<List<Delete>> {
     private List<Delete> left;
 
     public BatchDeleteMatcher(List<Delete> left) {
       this.left = left;
     }
 
-    @Override public boolean matches(Object argument) {
+    @Override public boolean matches(List<Delete> argument) {
       List<Delete> right = (List<Delete>) argument;
       if (right.size() != left.size()) {
         return false;
