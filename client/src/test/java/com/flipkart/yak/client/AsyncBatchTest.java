@@ -84,14 +84,14 @@ public class AsyncBatchTest extends AsyncBaseTest {
     storeClient.shutdown();
   }
 
-  private class BatchMatcher extends ArgumentMatcher<List<Row>> {
+  private class BatchMatcher implements ArgumentMatcher<List<Row>> {
     private List<Row> left;
 
     public BatchMatcher(List<Row> left) {
       this.left = left;
     }
 
-    @Override public boolean matches(Object argument) {
+    @Override public boolean matches(List<Row> argument) {
       List<Row> right = (List<Row>) argument;
       if (right.size() != left.size()) {
         return false;

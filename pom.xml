@@ -2,17 +2,21 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>
-        <jacoco.version>0.8.5</jacoco.version>
+        <maven.compiler.release>25</maven.compiler.release>
+        <jacoco.version>0.8.14</jacoco.version>
         <hystrix.version>1.5.18</hystrix.version>
-        <dropwizard.metrics.version>4.1.17</dropwizard.metrics.version>
+        <dropwizard.metrics.version>4.2.40</dropwizard.metrics.version>
         <logback.version>1.2.3</logback.version>
-        <junit.version>4.13.1</junit.version>
-        <powermock.version>1.7.4</powermock.version>
-        <hbase.shaded.client.version>2.5.12</hbase.shaded.client.version>
-        <hbase.client.version>2.5.12</hbase.client.version>
-        <google.guava.version>23.0</google.guava.version>
+        <junit.version>4.13.2</junit.version>
+        <powermock.version>2.0.9</powermock.version>
+        <mockito.version>3.12.4</mockito.version>
+        <!-- Populated by jacoco prepare-agent; empty default keeps @{argLine} valid -->
+        <argLine></argLine>
+        <!-- PowerMock needs deep reflection into JDK internals on Java 17+ -->
+        <test.add.opens>--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.stream=ALL-UNNAMED --add-opens java.base/java.util.function=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.security=ALL-UNNAMED --add-opens java.base/jdk.internal.misc=ALL-UNNAMED --add-opens java.management/javax.management=ALL-UNNAMED</test.add.opens>
+        <hbase.shaded.client.version>2.5.16-hadoop3</hbase.shaded.client.version>
+        <hbase.client.version>2.5.16-hadoop3</hbase.client.version>
+        <google.guava.version>33.8.0-jre</google.guava.version>
         <sonar.coverage.exclusions>**/apidocs/**/*</sonar.coverage.exclusions>
         <sonar.coverage.jacoco.xmlReportPaths>
           ${user.dir}/**/target/**/jacoco-aggregate/jacoco.xml
@@ -22,7 +26,7 @@
     <modelVersion>4.0.0</modelVersion>
     <artifactId>client-modules</artifactId>
     <groupId>com.flipkart.yak</groupId>
-    <version>5.3.0</version>
+    <version>6.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <modules>
         <module>client</module>
@@ -74,8 +78,33 @@
         </dependency>
         <dependency>
             <groupId>org.powermock</groupId>
-            <artifactId>powermock-api-mockito</artifactId>
+            <artifactId>powermock-api-mockito2</artifactId>
             <version>${powermock.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>${mockito.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Newer bytecode libs so PowerMock/Mockito can handle Java 25 class files -->
+        <dependency>
+            <groupId>org.javassist</groupId>
+            <artifactId>javassist</artifactId>
+            <version>3.30.2-GA</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>net.bytebuddy</groupId>
+            <artifactId>byte-buddy</artifactId>
+            <version>1.17.8</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>net.bytebuddy</groupId>
+            <artifactId>byte-buddy-agent</artifactId>
+            <version>1.17.8</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -86,10 +115,9 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
-                    <version>3.1</version>
+                    <version>3.15.0</version>
                     <configuration>
-                        <source>${maven.compiler.source}</source>
-                        <target>${maven.compiler.target}</target>
+                        <release>${maven.compiler.release}</release>
                         <encoding>UTF-8</encoding>
                     </configuration>
                 </plugin>
@@ -190,8 +218,9 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
-                    <version>2.18.1</version>
+                    <version>3.5.4</version>
                     <configuration>
+                        <argLine>@{argLine} ${test.add.opens}</argLine>
                         <includes>
                             <include>**/*Test.java</include>
                         </includes>

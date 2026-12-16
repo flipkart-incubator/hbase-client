@@ -66,14 +66,14 @@ import org.powermock.modules.junit4.PowerMockRunner;
     storeClient.shutdown();
   }
 
-  private class PutMatcher extends ArgumentMatcher<Put> {
+  private class PutMatcher implements ArgumentMatcher<Put> {
     private Put left;
 
     public PutMatcher(Put left) {
       this.left = left;
     }
 
-    @Override public boolean matches(Object argument) {
+    @Override public boolean matches(Put argument) {
       Put right = (Put) argument;
       return Arrays.equals(right.getRow(), left.getRow()) && right.getFamilyCellMap().equals(left.getFamilyCellMap())
           && right.getDurability().equals(left.getDurability());

@@ -53,14 +53,14 @@ import org.powermock.modules.junit4.PowerMockRunner;
     storeClient.shutdown();
   }
 
-  private class AppendMatcher extends ArgumentMatcher<Append> {
+  private class AppendMatcher implements ArgumentMatcher<Append> {
     private Append left;
 
     public AppendMatcher(Append left) {
       this.left = left;
     }
 
-    @Override public boolean matches(Object argument) {
+    @Override public boolean matches(Append argument) {
       Append right = (Append) argument;
       return Arrays.equals(right.getRow(), left.getRow()) && right.getFamilyCellMap().equals(left.getFamilyCellMap())
           && right.getDurability().equals(left.getDurability());

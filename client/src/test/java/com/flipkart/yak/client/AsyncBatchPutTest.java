@@ -78,14 +78,14 @@ import org.powermock.modules.junit4.PowerMockRunner;
     storeClient.shutdown();
   }
 
-  private class BatchPutMatcher extends ArgumentMatcher<List<Put>> {
+  private class BatchPutMatcher implements ArgumentMatcher<List<Put>> {
     private List<Put> left;
 
     public BatchPutMatcher(List<Put> left) {
       this.left = left;
     }
 
-    @Override public boolean matches(Object argument) {
+    @Override public boolean matches(List<Put> argument) {
       List<Put> right = (List<Put>) argument;
       if (right.size() != left.size()) {
         return false;

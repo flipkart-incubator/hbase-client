@@ -70,14 +70,14 @@ public class AsyncIndexPurgeDaemonTest extends AsyncBaseTest {
     return deleteRow;
   }
 
-  protected class BatchDeleteMatcher extends ArgumentMatcher<ArrayList<Delete>> {
+  protected class BatchDeleteMatcher implements ArgumentMatcher<ArrayList<Delete>> {
     private ArrayList<Delete> left;
 
     public BatchDeleteMatcher(ArrayList<Delete> left) {
       this.left = left;
     }
 
-    @Override public boolean matches(Object argument) {
+    @Override public boolean matches(ArrayList<Delete> argument) {
       if (argument == null) {
         return true;
       }

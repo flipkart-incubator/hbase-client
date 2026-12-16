@@ -61,14 +61,14 @@ import org.powermock.modules.junit4.PowerMockRunner;
     storeClient.shutdown();
   }
 
-  private class MutationMatcher extends ArgumentMatcher<RowMutations> {
+  private class MutationMatcher implements ArgumentMatcher<RowMutations> {
     private RowMutations left;
 
     public MutationMatcher(RowMutations left) {
       this.left = left;
     }
 
-    @Override public boolean matches(Object argument) {
+    @Override public boolean matches(RowMutations argument) {
       RowMutations right = (RowMutations) argument;
       return Arrays.equals(right.getRow(), left.getRow());
     }

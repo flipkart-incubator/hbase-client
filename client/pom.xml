@@ -11,7 +11,7 @@
     <parent>
         <artifactId>client-modules</artifactId>
         <groupId>com.flipkart.yak</groupId>
-        <version>5.3.0</version>
+        <version>6.0.0-SNAPSHOT</version>
     </parent>
 
     <artifactId>client</artifactId>
@@ -108,17 +108,12 @@
 	<dependency>
             <groupId>com.google.protobuf</groupId>
             <artifactId>protobuf-java</artifactId>
-            <version>4.28.2</version>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.hbase.thirdparty</groupId>
-            <artifactId>hbase-shaded-netty</artifactId>
-            <version>4.1.9</version>
+            <version>4.37.0</version>
         </dependency>
         <dependency>
             <groupId>org.apache.avro</groupId>
             <artifactId>avro</artifactId>
-            <version>1.11.4</version>
+            <version>1.12.2</version>
 	    <exclusions>
                 <exclusion>
                     <groupId>com.fasterxml.jackson.core</groupId>
@@ -129,7 +124,7 @@
         <dependency>
             <groupId>ch.qos.reload4j</groupId>
             <artifactId>reload4j</artifactId>
-            <version>1.2.22</version>
+            <version>1.2.27</version>
         </dependency>    
         <dependency>
             <groupId>com.google.guava</groupId>
@@ -172,6 +167,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.2</version>
                 <executions>
                     <execution>
 						<?m2e ignore?>
@@ -193,6 +189,18 @@
                                     <exclude>commons-logging:*</exclude>
                                 </excludes>
                             </artifactSet>
+                            <filters>
+                                <!-- hbase-shaded-client (hadoop3) registers a relocated dnsjava InetAddressResolverProvider
+                                     but ships the class unrelocated under META-INF/versions/18, so JDK 18+ fails with
+                                     ServiceConfigurationError on the first DNS lookup. Drop it; the JDK resolver is used. -->
+                                <filter>
+                                    <artifact>org.apache.hbase:hbase-shaded-client</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/services/java.net.spi.InetAddressResolverProvider</exclude>
+                                        <exclude>META-INF/versions/18/org/xbill/**</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
                             <relocations>
                                 <relocation>
                                     <pattern>org.apache.avro</pattern>
